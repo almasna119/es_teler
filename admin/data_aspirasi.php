@@ -65,24 +65,29 @@ $bulan    = $_GET['bulan'] ?? '';
 
 $where = "WHERE 1=1";
 
+// SEARCH
 if ($search != '') {
     $where .= " AND (
         s.nama LIKE '%$search%' OR
+        s.kelas LIKE '%$search%' OR
         k.nama_kategori LIKE '%$search%' OR
         a.status LIKE '%$search%'
     )";
 }
 
+// FILTER TANGGAL (AMAN UNTUK DATETIME)
 if ($tanggal != '') {
-    $where .= " AND a.tanggal = '$tanggal'";
+    $where .= " AND DATE(a.created_at) = '$tanggal'";
 }
 
+// FILTER BULAN
 if ($bulan != '') {
-    $where .= " AND DATE_FORMAT(a.tanggal, '%Y-%m') = '$bulan'";
+    $where .= " AND DATE_FORMAT(a.created_at, '%Y-%m') = '$bulan'";
 }
 
+// QUERY UTAMA
 $query = mysqli_query($conn, "
-    SELECT a.*, s.nama, s.kelas, k.nama_kategori, a.lokasi
+    SELECT a.*, s.nama, s.kelas, k.nama_kategori
     FROM aspirasi a
     JOIN siswa s ON a.id_siswa = s.id_siswa
     JOIN kategori k ON a.id_kategori = k.id_kategori
@@ -90,9 +95,9 @@ $query = mysqli_query($conn, "
     ORDER BY a.id_aspirasi DESC
 ");
 
-
 // Dropdown Data
 $siswa = mysqli_query($conn, "SELECT * FROM siswa");
+$kategori = mysqli_query($conn, "SELECT * FROM kategori");
 $kategori = mysqli_query($conn, "SELECT * FROM kategori");
 ?>
 
