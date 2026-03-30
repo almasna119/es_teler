@@ -1,6 +1,13 @@
 <?php
 session_start();
 include "../config/koneksi.php";
+
+// cek login
+if (!isset($_SESSION['id_siswa'])) {
+    header("Location: login_siswa.php");
+    exit;
+}
+
 ?>
 
 <!doctype html>

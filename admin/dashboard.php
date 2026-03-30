@@ -1,5 +1,12 @@
 <?php 
 include "../config/koneksi.php";
+
+// Cek apakah admin sudah login
+if (!isset($_SESSION['admin'])) {
+    // Kalau belum login, redirect ke halaman login
+    header("Location: login_admin.php");
+    exit;
+}
 ?>
 
 <!doctype html>
